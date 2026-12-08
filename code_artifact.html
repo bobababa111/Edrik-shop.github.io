@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Магазин Эдрика — 3D-модели, скины и текстуры для Minecraft</title>
+  <style>
+    /* =====================================================================
+       1. БАЗОВЫЕ ПЕРЕМЕННЫЕ И СБРОС СТИЛЕЙ
+       ===================================================================== */
+    :root {
+      --bg-page: #0f1115;
+      --bg-surface: #171a21;
+      --bg-surface-hover: #1c2028;
+      --bg-inset: #12151a;
+      --border-subtle: #262b36;
+      --border-strong: #353c4b;
+      --text-primary: #f3f4f6;
+      --text-secondary: #9ca3af;
+      --text-muted: #6b7280;
+      --accent-green: #10b981;
+      --accent-green-hover: #059669;
+      --accent-amber: #fbbf24;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-card: 0 12px 30px -10px rgba(0, 0, 0, 0.55);
+      --shadow-modal: 0 24px 60px rgba(0, 0, 0, 0.75);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      border: none;
+      background: none;
+      cursor: pointer;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .pixelated {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+
+    /* =====================================================================
+       2. ШАПКА САЙТА (HEADER)
+       ===================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: rgba(15, 17, 21, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .header-inner {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, #10b981 0%, #047857 100%);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 800;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      overflow: hidden;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-mark-fallback {
+      width: 100%;
+      height: 100%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-mark.is-fallback {
+      background: linear-gradient(135deg, #10b981 0%, #047857 100%);
+    }
+
+    .brand-mark.is-fallback img {
+      display: none;
+    }
+
+    .brand-mark.is-fallback .brand-mark-fallback {
+      display: inline-flex;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-link {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color 0.18s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--text-primary);
+    }
+
+    /* =====================================================================
+       3. КНОПКИ
+       ===================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: var(--radius-sm);
+      font-weight: 500;
+      font-size: 14px;
+      padding: 10px 18px;
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+      user-select: none;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background-color: var(--accent-green);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-green-hover);
+    }
+
+    .btn-secondary {
+      background-color: #1d212a;
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .btn-secondary:hover {
+      background-color: #252a36;
+      border-color: var(--border-strong);
+    }
+
+    .btn-sm {
+      font-size: 12px;
+      padding: 8px 13px;
+    }
+
+    .btn-block {
+      width: 100%;
+      padding: 12px 18px;
+      font-size: 14px;
+    }
+
+    /* =====================================================================
+       4. HERO-БЛОК
+       ===================================================================== */
+    main {
+      flex: 1;
+    }
+
+    .hero-section {
+      padding: 56px 0 48px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .hero-content {
+      max-width: 650px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent-green);
+      margin-bottom: 12px;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-title {
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      margin-bottom: 16px;
+    }
+
+    .hero-desc {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* =====================================================================
+       5. СЕКЦИЯ УСЛУГ И 3D-КАРТОЧКИ
+       ===================================================================== */
+    .services-section {
+      padding: 52px 0;
+    }
+
+    .section-header {
+      margin-bottom: 32px;
+    }
+
+    .section-title {
+      font-size: clamp(22px, 3vw, 28px);
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.015em;
+      margin-bottom: 6px;
+    }
+
+    .section-subtitle {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .tilt-wrapper {
+      perspective: 1100px;
+      height: 100%;
+    }
+
+    .service-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-card);
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .service-card:hover {
+      border-color: var(--border-strong);
+      background-color: var(--bg-surface-hover);
+    }
+
+    .service-card.resetting {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .card-tech {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .card-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Блок превью картинки с бейджем «Фото» */
+    .card-preview {
+      position: relative;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-inset);
+      border: 1px solid var(--border-subtle);
+      height: 215px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .card-preview:hover {
+      border-color: var(--border-strong);
+    }
+
+    .photo-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 2;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background-color: rgba(15, 17, 21, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #e5e7eb;
+      font-size: 12px;
+      font-weight: 500;
+      pointer-events: none;
+    }
+
+    .card-preview img {
+      max-height: 100%;
+      width: auto;
+      object-fit: contain;
+      transition: transform 0.25s ease;
+    }
+
+    .card-preview:hover img {
+      transform: scale(1.04);
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .card-desc {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      margin-bottom: 14px;
+    }
+
+    .card-features {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+
+    .card-features li::before {
+      content: "• ";
+      color: var(--accent-green);
+      font-weight: 700;
+    }
+
+    .card-footer {
+      padding-top: 16px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .price-block {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .price-value {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent-amber);
+      line-height: 1.25;
+    }
+
+    .price-note {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.3;
+      margin-top: 2px;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* =====================================================================
+       6. ЭТАПЫ РАБОТЫ И КОНТАКТЫ
+       ===================================================================== */
+    .process-section {
+      padding: 20px 0 60px;
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .process-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .step-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent-green);
+      margin-bottom: 6px;
+    }
+
+    .step-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .step-desc {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .contact-banner {
+      margin-top: 32px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .contact-banner-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .contact-banner-text {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    /* =====================================================================
+       7. ФУТЕР
+       ===================================================================== */
+    .site-footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 28px 0;
+      margin-top: auto;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* =====================================================================
+       8. МОДАЛЬНЫЕ ОКНА (ГАЛЕРЕЯ «ФОТО РАБОТ» И ЗАКАЗ TELEGRAM)
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background-color: rgba(8, 10, 13, 0.8);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      position: relative;
+      width: 100%;
+      max-width: 620px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-modal);
+      animation: modalFadeIn 0.16s ease-out;
+    }
+
+    .modal-dialog-sm {
+      max-width: 450px;
+    }
+
+    @keyframes modalFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
+      background-color: #212631;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .modal-close:hover {
+      background-color: #2c3342;
+      color: #ffffff;
+    }
+
+    .modal-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #ffffff;
+      padding-right: 36px;
+    }
+
+    .modal-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      font-weight: 500;
+      background-color: #212631;
+      color: var(--text-secondary);
+      border: 1px solid transparent;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .tab-btn:hover {
+      background-color: #2a303e;
+      color: #ffffff;
+    }
+
+    .tab-btn.active {
+      background-color: var(--accent-green);
+      color: #ffffff;
+    }
+
+    .gallery-viewer {
+      background-color: var(--bg-inset);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .gallery-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .gallery-stage {
+      height: 270px;
+      border-radius: var(--radius-sm);
+      background-color: #151820;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow: hidden;
+    }
+
+    .gallery-stage img {
+      max-height: 100%;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .gallery-caption {
+      margin-top: 14px;
+    }
+
+    .gallery-caption-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .gallery-caption-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .modal-footer-actions {
+      margin-top: 18px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* Блок Telegram в модальном окне заказа */
+    .order-kicker {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent-green);
+      margin-bottom: 6px;
+    }
+
+    .order-main-text {
+      font-size: 18px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.35;
+      margin-bottom: 10px;
+      padding-right: 30px;
+    }
+
+    .order-sub-text {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      margin-bottom: 18px;
+    }
+
+    .telegram-box {
+      background-color: var(--bg-inset);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .telegram-label {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .telegram-handle {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .copy-status {
+      font-size: 12px;
+      color: var(--accent-green);
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .copy-status.is-visible {
+      display: block;
+    }
+
+    /* =====================================================================
+       9. АДАПТИВНОСТЬ (ПЛАНШЕТЫ И МОБИЛЬНЫЕ УСТРОЙСТВА)
+       ===================================================================== */
+    @media (max-width: 960px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .process-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .main-nav {
+        display: none;
+      }
+
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .process-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-section {
+        padding: 40px 0 36px;
+      }
+
+      .gallery-stage {
+        height: 220px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================= -->
+  <!-- ШАПКА САЙТА                                               -->
+  <!-- ========================================================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark" id="brandIconBox">
+          <img
+            src="https://i.ibb.co/hxhBXdj2/image.png"
+            alt="Иконка Эдрика"
+            referrerpolicy="no-referrer"
+            onerror="const box = document.getElementById('brandIconBox'); if (box) box.classList.add('is-fallback');"
+          />
+          <span class="brand-mark-fallback" aria-hidden="true">Э</span>
+        </span>
+        <span>Магазин Эдрика</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="#services" class="nav-link">Услуги</a>
+        <a href="#gallery" id="navGalleryLink" class="nav-link">Фото работ</a>
+        <a href="#contacts" class="nav-link">Контакты</a>
+      </nav>
+
+      <button type="button" id="headerOrderBtn" class="btn btn-primary btn-sm">
+        Сделать заказ
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========================================================= -->
+    <!-- HERO-БЛОК                                                 -->
+    <!-- ========================================================= -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-content">
+          <span class="hero-tag">Java &amp; Bedrock • Blockbench • Pixel Art</span>
+          <h1 class="hero-title">3D-модели, скины и текстуры для Minecraft</h1>
+          <p class="hero-desc">
+            Привет! Я Эдрик. Создаю аккуратную графику для игроков, серверов и сборок: воксельные 3D-модели в Blockbench, детализированные скины и кастомные текстуры в оговорённые сроки.
+          </p>
+          <div class="hero-actions">
+            <a href="#services" class="btn btn-primary">Посмотреть услуги</a>
+            <button type="button" id="heroGalleryBtn" class="btn btn-secondary">Открыть фото работ</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- СЕКЦИЯ УСЛУГ (ТРИ 3D-КАРТОЧКИ)                            -->
+    <!-- ========================================================= -->
+    <section id="services" class="services-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Услуги мастерской</h2>
+          <p class="section-subtitle">
+            Нажмите на карточку с изображением или кнопку «Фото», чтобы открыть пример работы.
+          </p>
+        </div>
+
+        <div class="cards-grid">
+
+          <!-- КАРТОЧКА 1: 3D-МОДЕЛИ -->
+          <div class="tilt-wrapper">
+            <article class="service-card" data-tilt>
+              <div>
+                <div class="card-meta">
+                  <span class="card-tech">Blockbench</span>
+                  <span class="card-num">01</span>
+                </div>
+
+                <div role="button" tabindex="0" data-open-gallery="models" class="card-preview" aria-label="Открыть фото 3D-модели">
+                  <span class="photo-badge">Фото</span>
+                  <img
+                    src="https://i.imgur.com/cc0Y0VN.png"
+                    referrerpolicy="no-referrer"
+                    alt="Пример 3D-модели от Эдрика"
+                    class="pixelated"
+                    onerror="this.onerror=null; this.src='https://placehold.co/320x240/171a21/e5e7eb?text=3D-Модель';"
+                  />
+                </div>
+
+                <h3 class="card-title">3D-Модели</h3>
+                <p class="card-desc">
+                  Создание воксельных моделей только в Blockbench: оружие, мобы, декор и аксессуары.
+                </p>
+
+                <ul class="card-features">
+                  <li>Форматы: .bbmodel, .json, .geo.json (Bedrock)</li>
+                  <li>Аккуратная UV-развёртка и настройка отображения</li>
+                </ul>
+              </div>
+
+              <div class="card-footer">
+                <div class="price-block">
+                  <span class="price-value">от 30 звёзд</span>
+                  <span class="price-note">может меняться по сложности</span>
+                </div>
+                <div class="card-actions">
+                  <button type="button" data-open-gallery="models" class="btn btn-secondary btn-sm">Фото</button>
+                  <button type="button" data-open-order="models" class="btn btn-primary btn-sm">Заказать</button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- КАРТОЧКА 2: СКИНЫ НА ЗАКАЗ -->
+          <div class="tilt-wrapper">
+            <article class="service-card" data-tilt>
+              <div>
+                <div class="card-meta">
+                  <span class="card-tech">64x64</span>
+                  <span class="card-num">02</span>
+                </div>
+
+                <div role="button" tabindex="0" data-open-gallery="skins" class="card-preview" aria-label="Открыть фото скина">
+                  <span class="photo-badge">Фото</span>
+                  <img
+                    src="https://i.imgur.com/NKszpTv.png"
+                    referrerpolicy="no-referrer"
+                    alt="Пример скина от Эдрика"
+                    class="pixelated"
+                    onerror="this.onerror=null; this.src='https://placehold.co/240x320/171a21/e5e7eb?text=Скин+Эдрика';"
+                  />
+                </div>
+
+                <h3 class="card-title">Скины на заказ</h3>
+                <p class="card-desc">
+                  Создание скина с нуля или переработка вашего образа в классическом разрешении 64x64.
+                </p>
+
+                <ul class="card-features">
+                  <li>Разрешение 64x64 (Java &amp; Bedrock, Classic / Slim)</li>
+                  <li>Проработка теней, деталей и второго слоя</li>
+                </ul>
+              </div>
+
+              <div class="card-footer">
+                <div class="price-block">
+                  <span class="price-value">от 50 звёзд</span>
+                  <span class="price-note">может меняться по сложности</span>
+                </div>
+                <div class="card-actions">
+                  <button type="button" data-open-gallery="skins" class="btn btn-secondary btn-sm">Фото</button>
+                  <button type="button" data-open-order="skins" class="btn btn-primary btn-sm">Заказать</button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- КАРТОЧКА 3: ТЕКСТУРЫ И РЕСУРС-ПАКИ -->
+          <div class="tilt-wrapper">
+            <article class="service-card" data-tilt>
+              <div>
+                <div class="card-meta">
+                  <span class="card-tech">16x / 32x / GUI</span>
+                  <span class="card-num">03</span>
+                </div>
+
+                <div role="button" tabindex="0" data-open-gallery="textures" class="card-preview" aria-label="Открыть фото текстур">
+                  <span class="photo-badge">Фото</span>
+                  <img
+                    src="https://i.imgur.com/CcNsuMR.png"
+                    referrerpolicy="no-referrer"
+                    alt="Пример текстур от Эдрика"
+                    class="pixelated"
+                    onerror="this.onerror=null; this.src='https://placehold.co/320x240/171a21/e5e7eb?text=Текстуры';"
+                  />
+                </div>
+
+                <h3 class="card-title">Текстуры и Ресурс-паки</h3>
+                <p class="card-desc">
+                  Отрисовка блоков, предметов, брони, иконок и интерфейса (GUI) в ванильном или кастомном стиле.
+                </p>
+
+                <ul class="card-features">
+                  <li>Разрешение: 16x16, 32x32, 64x64 px</li>
+                  <li>Сборка готового архива ресурс-пака</li>
+                </ul>
+              </div>
+
+              <div class="card-footer">
+                <div class="price-block">
+                  <span class="price-value">от 15 звёзд</span>
+                  <span class="price-note">может меняться по сложности</span>
+                </div>
+                <div class="card-actions">
+                  <button type="button" data-open-gallery="textures" class="btn btn-secondary btn-sm">Фото</button>
+                  <button type="button" data-open-order="textures" class="btn btn-primary btn-sm">Заказать</button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- КАК ПРОХОДИТ РАБОТА И КОНТАКТЫ                            -->
+    <!-- ========================================================= -->
+    <section id="contacts" class="process-section">
+      <div class="container">
+        <h2 class="section-title">Как проходит заказ</h2>
+
+        <div class="process-grid">
+          <div class="process-card">
+            <span class="step-label">Шаг 01</span>
+            <h3 class="step-title">Сообщение в Telegram</h3>
+            <p class="step-desc">Напишите мне в Telegram @Edrik14 и опишите, какая модель, скин или текстура вам нужна.</p>
+          </div>
+          <div class="process-card">
+            <span class="step-label">Шаг 02</span>
+            <h3 class="step-title">Оценка сложности</h3>
+            <p class="step-desc">Обсуждаем детали, референсы, сроки выполнения и точную стоимость в звёздах.</p>
+          </div>
+          <div class="process-card">
+            <span class="step-label">Шаг 03</span>
+            <h3 class="step-title">Промежуточный показ</h3>
+            <p class="step-desc">Присылаю скриншоты в процессе работы, чтобы при необходимости поправить детали.</p>
+          </div>
+          <div class="process-card">
+            <span class="step-label">Шаг 04</span>
+            <h3 class="step-title">Передача файлов</h3>
+            <p class="step-desc">Отправляю готовые файлы в нужных форматах сразу после завершения работы.</p>
+          </div>
+        </div>
+
+        <div class="contact-banner">
+          <div>
+            <h3 class="contact-banner-title">Готовы обсудить ваш заказ?</h3>
+            <p class="contact-banner-text">Заказать можно только через Telegram. Напишите, пожалуйста, в Telegram: @Edrik14</p>
+          </div>
+          <button type="button" id="bannerOrderBtn" class="btn btn-primary">
+            Написать @Edrik14
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- ФУТЕР                                                     -->
+  <!-- ========================================================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Магазин Эдрика © 2026 • Telegram: @Edrik14</span>
+      <span>Не является официальным продуктом Mojang или Microsoft</span>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- МОДАЛЬНОЕ ОКНО 1: ГАЛЕРЕЯ «ФОТО РАБОТ» (СТРОГО 3 РАБОТЫ)  -->
+  <!-- ========================================================= -->
+  <div id="galleryModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="galleryModalTitle">
+    <div class="modal-dialog">
+      <button type="button" id="closeGalleryBtn" class="modal-close" aria-label="Закрыть окно">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <h3 id="galleryModalTitle" class="modal-title">Фото работ</h3>
+
+      <div class="modal-tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-gallery-tab="models" id="tab-models">3D-Модели</button>
+        <button type="button" class="tab-btn" data-gallery-tab="skins" id="tab-skins">Скины</button>
+        <button type="button" class="tab-btn" data-gallery-tab="textures" id="tab-textures">Текстуры</button>
+      </div>
+
+      <div class="gallery-viewer">
+        <div class="gallery-meta">
+          <span id="photoCounter">Фото 1 из 1</span>
+          <span id="photoTag" style="font-family: var(--font-mono);">Blockbench • 3D-Модель</span>
+        </div>
+
+        <div class="gallery-stage">
+          <img
+            id="galleryImage"
+            src="https://i.imgur.com/cc0Y0VN.png"
+            referrerpolicy="no-referrer"
+            alt="Фото работы"
+            class="pixelated"
+            onerror="this.onerror=null; this.src='https://placehold.co/320x240/171a21/e5e7eb?text=Фото+работы';"
+          />
+        </div>
+
+        <div class="gallery-caption">
+          <h4 id="photoTitle" class="gallery-caption-title">3D-модель от Эдрика</h4>
+          <p id="photoDesc" class="gallery-caption-desc">Воксельная модель в Blockbench с аккуратной геометрией и проработанными деталями.</p>
+        </div>
+      </div>
+
+      <div class="modal-footer-actions">
+        <button type="button" id="closeGalleryFooterBtn" class="btn btn-secondary btn-sm">Закрыть</button>
+        <button type="button" id="orderFromGalleryBtn" class="btn btn-primary btn-sm">Заказать через Telegram</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- МОДАЛЬНОЕ ОКНО 2: ЗАКАЗ ТОЛЬКО ЧЕРЕЗ TELEGRAM @Edrik14     -->
+  <!-- ========================================================= -->
+  <div id="orderModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
+    <div class="modal-dialog modal-dialog-sm">
+      <button type="button" id="closeOrderBtn" class="modal-close" aria-label="Закрыть окно заказа">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <span class="order-kicker">Оформление заказа</span>
+      <h3 id="orderModalTitle" class="order-main-text">
+        Заказать можно только через Telegram. Напишите, пожалуйста, в Telegram: @Edrik14
+      </h3>
+      <p id="orderSelectedText" class="order-sub-text">
+        Опишите вашу задачу, прикрепите референсы при необходимости — Эдрик ответит и уточнит детали.
+      </p>
+
+      <div class="telegram-box">
+        <div>
+          <span class="telegram-label">Telegram мастера</span>
+          <span class="telegram-handle">@Edrik14</span>
+        </div>
+        <button type="button" id="copyTelegramBtn" class="btn btn-secondary btn-sm">
+          Копировать
+        </button>
+      </div>
+
+      <p id="copyFeedback" class="copy-status">
+        Юзернейм @Edrik14 скопирован в буфер обмена.
+      </p>
+
+      <a
+        href="https://t.me/Edrik14"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-primary btn-block"
+      >
+        <span>Перейти в Telegram @Edrik14</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- АВТОНОМНЫЙ JAVASCRIPT (3D-НАКЛОН, ГАЛЕРЕЯ, TELEGRAM)      -->
+  <!-- ========================================================= -->
+  <script>
+    (function () {
+      /* 1. Мягкий 3D-наклон карточек при движении курсора */
+      const tiltCards = document.querySelectorAll('[data-tilt]');
+      const maxTiltDeg = 5;
+
+      tiltCards.forEach(function (card) {
+        card.addEventListener('mouseenter', function () {
+          card.classList.remove('resetting');
+        });
+
+        card.addEventListener('mousemove', function (event) {
+          const rect = card.getBoundingClientRect();
+          const x = event.clientX - rect.left;
+          const y = event.clientY - rect.top;
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+
+          const rotateY = ((x - centerX) / centerX) * maxTiltDeg;
+          const rotateX = -((y - centerY) / centerY) * maxTiltDeg;
+
+          card.style.transform =
+            'rotateX(' + rotateX.toFixed(2) + 'deg) rotateY(' + rotateY.toFixed(2) + 'deg)';
+        });
+
+        card.addEventListener('mouseleave', function () {
+          card.classList.add('resetting');
+          card.style.transform = 'rotateX(0deg) rotateY(0deg)';
+        });
+      });
+
+      /* 2. Данные галереи «Фото работ» (строго 3 реальные работы) */
+      const galleryItems = {
+        models: {
+          title: '3D-модель от Эдрика',
+          desc: 'Воксельная модель, созданная в Blockbench с аккуратной геометрией и проработанными деталями.',
+          tag: 'Только Blockbench • 3D-Модель',
+          imageUrl: 'https://i.imgur.com/cc0Y0VN.png'
+        },
+        skins: {
+          title: 'Скин от Эдрика (64x64)',
+          desc: 'Авторский скин 64x64 с проработкой объёмных элементов, цветов и второго слоя одежды.',
+          tag: 'Только 64x64 px • Скин',
+          imageUrl: 'https://i.imgur.com/NKszpTv.png'
+        },
+        textures: {
+          title: 'Текстуры от Эдрика',
+          desc: 'Кастомные текстуры и элементы в чистой пиксельной стилистике для Minecraft.',
+          tag: 'Pixel Art • Текстуры',
+          imageUrl: 'https://i.imgur.com/CcNsuMR.png'
+        }
+      };
+
+      const serviceDescriptions = {
+        models: 'Выбранная услуга: 3D-Модели — от 30 звёзд (может меняться по сложности).',
+        skins: 'Выбранная услуга: Скины на заказ — от 50 звёзд (может меняться по сложности).',
+        textures: 'Выбранная услуга: Текстуры и Ресурс-паки — от 15 звёзд (может меняться по сложности).'
+      };
+
+      let activeCategory = 'models';
+
+      const galleryModal = document.getElementById('galleryModal');
+      const galleryImage = document.getElementById('galleryImage');
+      const photoCounter = document.getElementById('photoCounter');
+      const photoTag = document.getElementById('photoTag');
+      const photoTitle = document.getElementById('photoTitle');
+      const photoDesc = document.getElementById('photoDesc');
+
+      function renderGallery(category) {
+        activeCategory = galleryItems[category] ? category : 'models';
+        const item = galleryItems[activeCategory];
+
+        ['models', 'skins', 'textures'].forEach(function (key) {
+          const tabEl = document.getElementById('tab-' + key);
+          if (tabEl) {
+            if (key === activeCategory) {
+              tabEl.classList.add('active');
+            } else {
+              tabEl.classList.remove('active');
+            }
+          }
+        });
+
+        photoCounter.textContent = 'Фото 1 из 1';
+        photoTag.textContent = item.tag;
+        photoTitle.textContent = item.title;
+        photoDesc.textContent = item.desc;
+
+        galleryImage.alt = item.title;
+        galleryImage.onerror = function () {
+          this.onerror = null;
+          this.src = 'https://placehold.co/320x240/171a21/e5e7eb?text=Фото+работы';
+        };
+        galleryImage.src = item.imageUrl;
+      }
+
+      function openGalleryModal(category) {
+        renderGallery(category || 'models');
+        galleryModal.classList.add('is-open');
+      }
+
+      function closeGalleryModal() {
+        galleryModal.classList.remove('is-open');
+      }
+
+      /* 3. Модальное окно заказа через Telegram @Edrik14 */
+      const orderModal = document.getElementById('orderModal');
+      const orderSelectedText = document.getElementById('orderSelectedText');
+      const copyFeedback = document.getElementById('copyFeedback');
+
+      function openOrderModal(serviceKey) {
+        copyFeedback.classList.remove('is-visible');
+
+        if (serviceKey && serviceDescriptions[serviceKey]) {
+          orderSelectedText.textContent =
+            serviceDescriptions[serviceKey] + ' Напишите Эдрику в Telegram, чтобы обсудить детали.';
+        } else {
+          orderSelectedText.textContent =
+            'Опишите вашу задачу и прикрепите примеры при необходимости — Эдрик ответит и уточнит детали.';
+        }
+
+        orderModal.classList.add('is-open');
+      }
+
+      function closeOrderModal() {
+        orderModal.classList.remove('is-open');
+      }
+
+      function copyTelegramUsername() {
+        const username = '@Edrik14';
+        try {
+          const tempInput = document.createElement('input');
+          tempInput.value = username;
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand('copy');
+          document.body.removeChild(tempInput);
+        } catch (e) {
+          // Игнорируем ошибку, если буфер ограничен
+        }
+        copyFeedback.classList.add('is-visible');
+      }
+
+      /* 4. Привязка всех кнопок и событий */
+      document.querySelectorAll('[data-open-gallery]').forEach(function (trigger) {
+        const category = trigger.getAttribute('data-open-gallery');
+        trigger.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          openGalleryModal(category);
+        });
+        trigger.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openGalleryModal(category);
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-gallery-tab]').forEach(function (tabBtn) {
+        tabBtn.addEventListener('click', function () {
+          const category = tabBtn.getAttribute('data-gallery-tab');
+          renderGallery(category);
+        });
+      });
+
+      document.querySelectorAll('[data-open-order]').forEach(function (btn) {
+        const serviceKey = btn.getAttribute('data-open-order');
+        btn.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          openOrderModal(serviceKey);
+        });
+      });
+
+      const navGalleryLink = document.getElementById('navGalleryLink');
+      if (navGalleryLink) {
+        navGalleryLink.addEventListener('click', function (e) {
+          e.preventDefault();
+          openGalleryModal('models');
+        });
+      }
+
+      const heroGalleryBtn = document.getElementById('heroGalleryBtn');
+      if (heroGalleryBtn) {
+        heroGalleryBtn.addEventListener('click', function () {
+          openGalleryModal('models');
+        });
+      }
+
+      const headerOrderBtn = document.getElementById('headerOrderBtn');
+      if (headerOrderBtn) {
+        headerOrderBtn.addEventListener('click', function () {
+          openOrderModal();
+        });
+      }
+
+      const bannerOrderBtn = document.getElementById('bannerOrderBtn');
+      if (bannerOrderBtn) {
+        bannerOrderBtn.addEventListener('click', function () {
+          openOrderModal();
+        });
+      }
+
+      const orderFromGalleryBtn = document.getElementById('orderFromGalleryBtn');
+      if (orderFromGalleryBtn) {
+        orderFromGalleryBtn.addEventListener('click', function () {
+          const current = activeCategory;
+          closeGalleryModal();
+          openOrderModal(current);
+        });
+      }
+
+      const closeGalleryBtn = document.getElementById('closeGalleryBtn');
+      if (closeGalleryBtn) {
+        closeGalleryBtn.addEventListener('click', closeGalleryModal);
+      }
+
+      const closeGalleryFooterBtn = document.getElementById('closeGalleryFooterBtn');
+      if (closeGalleryFooterBtn) {
+        closeGalleryFooterBtn.addEventListener('click', closeGalleryModal);
+      }
+
+      const closeOrderBtn = document.getElementById('closeOrderBtn');
+      if (closeOrderBtn) {
+        closeOrderBtn.addEventListener('click', closeOrderModal);
+      }
+
+      const copyTelegramBtn = document.getElementById('copyTelegramBtn');
+      if (copyTelegramBtn) {
+        copyTelegramBtn.addEventListener('click', copyTelegramUsername);
+      }
+
+      galleryModal.addEventListener('click', function (e) {
+        if (e.target === galleryModal) {
+          closeGalleryModal();
+        }
+      });
+
+      orderModal.addEventListener('click', function (e) {
+        if (e.target === orderModal) {
+          closeOrderModal();
+        }
+      });
+
+      window.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          closeGalleryModal();
+          closeOrderModal();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
