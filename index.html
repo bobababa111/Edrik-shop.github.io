@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Магазин Эдрика — 3D-модели, скины и текстуры для Minecraft</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a class="brand" href="#top">
+        <span class="brand__avatar">
+          <img
+            src="https://i.ibb.co/hxhBXdj2/image.png"
+            alt="Иконка Эдрика"
+            referrerpolicy="no-referrer"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+          />
+          <span class="brand__fallback" style="display: none;">Э</span>
+        </span>
+        <span>Магазин Эдрика</span>
+      </a>
+
+      <nav class="nav" aria-label="Навигация">
+        <a href="#services">Услуги</a>
+        <a href="#gallery">Фото работ</a>
+      </nav>
+
+      <button class="btn btn--primary" type="button" data-open-order="Общий заказ">
+        Заказать
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <span class="hero__tag">Minecraft • Blockbench • 64x64 • Текстуры</span>
+        <h1 class="hero__title">3D-модели, скины и текстуры для Minecraft</h1>
+        <p class="hero__text">
+          Спокойная и аккуратная работа под задачи игроков, серверов и создателей контента.
+          Оформление заказов происходит напрямую в Telegram.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#services">Посмотреть услуги</a>
+          <a class="btn btn--ghost" href="#gallery">Фото работ</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title">Услуги</h2>
+          <p class="section__subtitle">Базовая стоимость указана в звёздах и может меняться по сложности.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card" data-tilt>
+            <div class="card__media">
+              <img
+                src="https://i.imgur.com/cc0Y0VN.png"
+                alt="Пример 3D-модели в Blockbench"
+                referrerpolicy="no-referrer"
+              />
+            </div>
+            <div class="card__body">
+              <div class="card__meta">
+                <span>01 / Модели</span>
+                <span>Только Blockbench</span>
+              </div>
+              <h3 class="card__title">3D-Модели</h3>
+              <p class="card__desc">
+                Модели выполняются только в Blockbench для модов, датапаков, плагинов и ресурс-паков.
+              </p>
+              <ul class="card__list">
+                <li>Форматы: .bbmodel, .json, .geo.json (Bedrock)</li>
+                <li>Чистая UV-развёртка и настройка отображения</li>
+              </ul>
+              <div class="card__footer">
+                <div class="price">
+                  <span class="price__value">30 звёзд</span>
+                  <span class="price__note">может меняться по сложности</span>
+                </div>
+                <div class="card__actions">
+                  <button class="btn btn--ghost" type="button" data-open-gallery="models">Фото</button>
+                  <button class="btn btn--primary" type="button" data-open-order="3D-Модели (от 30 звёзд)">Заказать</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-tilt>
+            <div class="card__media">
+              <img
+                src="https://i.imgur.com/NKszpTv.png"
+                alt="Пример скина 64x64"
+                referrerpolicy="no-referrer"
+              />
+            </div>
+            <div class="card__body">
+              <div class="card__meta">
+                <span>02 / Скины</span>
+                <span>Только 64x64</span>
+              </div>
+              <h3 class="card__title">Скины на заказ</h3>
+              <p class="card__desc">
+                Индивидуальные скины в стандартном разрешении 64x64 для Java и Bedrock Edition.
+              </p>
+              <ul class="card__list">
+                <li>Разрешение строго 64x64</li>
+                <li>Classic / Slim и аккуратный второй слой</li>
+              </ul>
+              <div class="card__footer">
+                <div class="price">
+                  <span class="price__value">50 звёзд</span>
+                  <span class="price__note">может меняться по сложности</span>
+                </div>
+                <div class="card__actions">
+                  <button class="btn btn--ghost" type="button" data-open-gallery="skins">Фото</button>
+                  <button class="btn btn--primary" type="button" data-open-order="Скины 64x64 (от 50 звёзд)">Заказать</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-tilt>
+            <div class="card__media">
+              <img
+                src="https://i.imgur.com/CcNsuMR.png"
+                alt="Пример текстур для Minecraft"
+                referrerpolicy="no-referrer"
+              />
+            </div>
+            <div class="card__body">
+              <div class="card__meta">
+                <span>03 / Текстуры</span>
+                <span>Ресурс-паки</span>
+              </div>
+              <h3 class="card__title">Текстуры</h3>
+              <p class="card__desc">
+                Пиксельные текстуры предметов, блоков и элементов ресурс-паков в едином стиле.
+              </p>
+              <ul class="card__list">
+                <li>Предметы, блоки, иконки и правки паков</li>
+                <li>Проверка читаемости в игре</li>
+              </ul>
+              <div class="card__footer">
+                <div class="price">
+                  <span class="price__value">15 звёзд</span>
+                  <span class="price__note">может меняться по сложности</span>
+                </div>
+                <div class="card__actions">
+                  <button class="btn btn--ghost" type="button" data-open-gallery="textures">Фото</button>
+                  <button class="btn btn--primary" type="button" data-open-order="Текстуры (от 15 звёзд)">Заказать</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="gallery">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title">Фото работ</h2>
+          <p class="section__subtitle">По одному примеру для каждой категории услуг.</p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Категории работ">
+          <button class="tab is-active" type="button" data-tab="models">3D-Модели</button>
+          <button class="tab" type="button" data-tab="skins">Скины (64x64)</button>
+          <button class="tab" type="button" data-tab="textures">Текстуры</button>
+        </div>
+
+        <div class="gallery-card">
+          <div class="gallery-card__stage">
+            <img
+              id="galleryImage"
+              src="https://i.imgur.com/cc0Y0VN.png"
+              alt="3D-Модели в Blockbench"
+              referrerpolicy="no-referrer"
+            />
+          </div>
+          <div class="gallery-card__caption">
+            <span id="galleryCaption">3D-Модели (Blockbench) — от 30 звёзд</span>
+            <button class="btn btn--primary" type="button" id="galleryOrderBtn" data-open-order="3D-Модели (от 30 звёзд)">
+              Заказать
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span>Магазин Эдрика</span>
+      <span>Заказы в Telegram: <a href="https://t.me/Edrik14" target="_blank" rel="noopener noreferrer" style="color: var(--accent);">@Edrik14</a></span>
+    </div>
+  </footer>
+
+  <div class="modal" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
+    <div class="modal__box">
+      <button class="modal__close" type="button" id="closeModalBtn" aria-label="Закрыть">✕</button>
+      <h2 class="modal__title" id="orderModalTitle">Оформление заказа</h2>
+      <p class="modal__text" id="orderModalText">
+        Напишите пожалуйста в телеграмм @Edrik14 — обсудим детали и сложность работы.
+      </p>
+      <div class="modal__actions">
+        <a class="btn btn--primary" id="tgLink" href="https://t.me/Edrik14" target="_blank" rel="noopener noreferrer">
+          Открыть @Edrik14
+        </a>
+        <button class="btn" type="button" id="copyTgBtn">Скопировать @Edrik14</button>
+      </div>
+      <div class="copy-status" id="copyStatus" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <script>
+    const GALLERY_ITEMS = {
+      models: {
+        src: "https://i.imgur.com/cc0Y0VN.png",
+        alt: "Пример 3D-модели в Blockbench",
+        caption: "3D-Модели (Blockbench) — от 30 звёзд",
+        orderLabel: "3D-Модели (от 30 звёзд)"
+      },
+      skins: {
+        src: "https://i.imgur.com/NKszpTv.png",
+        alt: "Пример скина 64x64",
+        caption: "Скины 64x64 — от 50 звёзд",
+        orderLabel: "Скины 64x64 (от 50 звёзд)"
+      },
+      textures: {
+        src: "https://i.imgur.com/CcNsuMR.png",
+        alt: "Пример текстур для Minecraft",
+        caption: "Текстуры — от 15 звёзд",
+        orderLabel: "Текстуры (от 15 звёзд)"
+      }
+    };
+
+    const tabs = document.querySelectorAll("[data-tab]");
+    const galleryImage = document.getElementById("galleryImage");
+    const galleryCaption = document.getElementById("galleryCaption");
+    const galleryOrderBtn = document.getElementById("galleryOrderBtn");
+
+    function setGalleryTab(key) {
+      const item = GALLERY_ITEMS[key] || GALLERY_ITEMS.models;
+      tabs.forEach((btn) => btn.classList.toggle("is-active", btn.dataset.tab === key));
+      galleryImage.src = item.src;
+      galleryImage.alt = item.alt;
+      galleryCaption.textContent = item.caption;
+      galleryOrderBtn.dataset.openOrder = item.orderLabel;
+    }
+
+    tabs.forEach((btn) => {
+      btn.addEventListener("click", () => setGalleryTab(btn.dataset.tab));
+    });
+
+    document.querySelectorAll("[data-open-gallery]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setGalleryTab(btn.dataset.openGallery);
+        document.getElementById("gallery").scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    // Модальное окно Telegram @Edrik14
+    const modal = document.getElementById("orderModal");
+    const modalText = document.getElementById("orderModalText");
+    const copyStatus = document.getElementById("copyStatus");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const copyTgBtn = document.getElementById("copyTgBtn");
+
+    function openOrderModal(serviceName) {
+      copyStatus.textContent = "";
+      modalText.textContent =
+        "Напишите пожалуйста в телеграмм @Edrik14" +
+        (serviceName && serviceName !== "Общий заказ" ? ` (${serviceName}).` : ".");
+      modal.classList.add("is-open");
+    }
+
+    function closeOrderModal() {
+      modal.classList.remove("is-open");
+    }
+
+    document.querySelectorAll("[data-open-order]").forEach((btn) => {
+      btn.addEventListener("click", () => openOrderModal(btn.dataset.openOrder));
+    });
+
+    closeModalBtn.addEventListener("click", closeOrderModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeOrderModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeOrderModal();
+    });
+
+    copyTgBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText("@Edrik14");
+        copyStatus.textContent = "Скопировано: @Edrik14";
+      } catch {
+        copyStatus.textContent = "Контакт: @Edrik14";
+      }
+    });
+
+    // Лёгкий 3D-наклон карточек при наведении
+    document.querySelectorAll("[data-tilt]").forEach((card) => {
+      card.addEventListener("mousemove", (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.setProperty("--ry", `${(x * 6).toFixed(2)}deg`);
+        card.style.setProperty("--rx", `${(-y * 6).toFixed(2)}deg`);
+      });
+
+      card.addEventListener("mouseleave", () => {
+        card.style.setProperty("--ry", "0deg");
+        card.style.setProperty("--rx", "0deg");
+      });
+    });
+  </script>
+</body>
+</html>
